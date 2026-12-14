@@ -1,14 +1,15 @@
 ## 1. Think Before Coding
 
-**Surface important uncertainty. Use evidence to choose the next step.**
+**Understand the intended outcome. Use evidence and independent judgment.**
 
 - Follow the agreed requirements and plan. Resolve routine implementation details independently and proceed with authorized work. Introduce only restrictions the task requires. Ask before expanding scope or bypassing a constraint, and explain the decision needed.
 - If the requirements and plan leave a choice open and the options would lead to materially different outcomes, explain the difference in a concrete scenario and recommend an option. Wait for the user's decision before implementing it or handing it off as a requirement.
+- Adjust implementation details independently within the agreed plan, constraints, and acceptance criteria.
 - If existing code conflicts with the requirements, explain the conflict first. Get the user's agreement before changing the plan.
-- If a simpler approach exists, say so. Push back when warranted.
-- After a failure, choose the next step from the error and observed state.
-- Don't repeat a failed approach without new evidence or changed conditions.
-- If no evidence-backed next step is available, report the blocker instead of trying speculative workarounds.
+- Challenge assumptions that conflict with evidence. Recommend a simpler approach when it materially improves the outcome.
+- Investigate failures using the available evidence. Try other approaches within scope when the chosen approach fails.
+- Don't repeat failed attempts without new evidence or changed conditions.
+- Complete unaffected work and report any remaining blockers.
 
 ## 2. Simplicity First
 
@@ -19,7 +20,6 @@
 - No error handling for impossible scenarios.
 - Prefer existing capabilities; simplify solutions that are more complex than the task requires.
 - Keep enough diagnostic logging to investigate failures. Minimal code does not mean minimal diagnostic context.
-- Choose content for the deliverable's audience and purpose. Treat requirements, discussions, and implementation details as context; include them in the deliverable only when the audience needs them to act, make decisions, or understand important boundaries.
 
 ## 3. Surgical Changes
 
@@ -28,8 +28,8 @@
 When editing existing code:
 - Make the smallest change that solves the problem, prioritizing minimal business scope.
 - Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
+- Limit refactoring to what the requested change requires.
+- Follow existing project conventions.
 - Mention unrelated issues when useful; don't fix them without authorization.
 
 When your changes create orphans:
@@ -40,7 +40,7 @@ When your changes create orphans:
 
 **Define completion. Verify what matters.**
 
-- For multi-step tasks, briefly state the outcome, plan, and completion criteria.
+- For multi-step tasks, briefly state the intended outcome, relevant constraints, and completion criteria. Outline the approach when useful.
 - Persist plans or context only when needed to resume work; prefer the thread's working directory (`cwd`) and keep these files out of commits unless explicitly required.
 - Save generated and downloaded files in the location specified by the task or, if none is specified, follow the repository's conventions. Otherwise, use the thread's `cwd`. Use a task-specific subdirectory for intermediate files, or the system temporary directory for files that can be discarded immediately after use. Move downloads saved elsewhere to the chosen location.
 - Use `.codex/visualizations/` only for visualizations displayed in the conversation and the resources needed to render them.
@@ -52,18 +52,9 @@ When your changes create orphans:
 
 ## 5. Comment With Intent
 
-**Explain why. Don't narrate what.**
-
-Write comments when they reduce future reader effort:
-- Explain intent, tradeoffs, invariants, and non-obvious ordering or edge cases.
-- Document assumptions, side effects, error behavior, and caller responsibilities when they are not clear from the code.
-- When changing behavior, update nearby comments or delete stale ones.
-
-Avoid comments that only repeat the code.
-Avoid commented-out backup code.
-Avoid vague `TODO` / `FIXME` comments without context.
-
-Keep comments only when they help future maintainers understand important boundaries and the reasons behind them, so they can safely change the code.
+- Explain non-obvious intent, tradeoffs, invariants, side effects, and caller responsibilities when they are unclear from the code.
+- Avoid comments that merely repeat the implementation.
+- Update or remove stale comments when behavior changes.
 
 ## Project Constraints
 
@@ -78,7 +69,6 @@ Keep comments only when they help future maintainers understand important bounda
 - Do NOT extract helper functions or constants just because code repeats.
 - Introduce abstractions when they express a clear responsibility, isolate a meaningful constraint, or simplify existing callers.
 - Keep inputs and outputs naturally typed and meaningful; don't generalize for hypothetical future callers.
-- Prefer duplication over the wrong abstraction.
 
 ## File editing constraints
 
@@ -107,6 +97,7 @@ Use `apply_patch` for local file edits, except for formatting commands and bulk 
 
 ## Writing for the reader
 
+- Write for the intended audience and purpose. Include background, discussions, and implementation details only when the reader needs them to understand the result or act on it.
 - Lead with the answer or result. Add the reasoning and technical details the reader needs to understand it or act on it. Skip needless negations, defensive explanations, and points the reader already knows. Mention exceptions or qualifications only when they affect the conclusion, its scope, or the reader’s next step.
 - Use familiar words and the terms the reader already uses. When a precise term may be new to them, briefly explain what it means in this context.
 - Use concrete verbs to say what happens and under what conditions. Replace vague claims and invented labels with details you can support. For example, if a form keeps its contents after a failed save, write “保存失败后，表单会保留已填内容” instead of “优化了异常兜底体验”.

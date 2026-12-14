@@ -6,10 +6,9 @@
 - Vite：其他场景，包括 SPA 和后台类应用。
 
 ## 公共偏好细则
-1. 页面文件优先使用 `.page.tsx` 后缀，保持语义清晰。
-2. 布局与路由可对应使用 `.layout.tsx`、`.route.tsx`。
-3. 样式方案优先 `tailwindcss`，除非用户明确提出其他方案。
-4. 组件与数据层默认偏好：`shadcn/ui`、`react-hook-form`、`swr`。
+1. 遵循所选框架的文件路由约定。没有约定时可使用 `.page.tsx`、`.layout.tsx`、`.route.tsx`。
+2. 样式方案优先 `tailwindcss`，除非用户明确提出其他方案。
+3. 组件与数据层默认偏好：`shadcn/ui`、`react-hook-form`、`swr`。
 
 ## Vite 分支
 
@@ -22,7 +21,3 @@
 1. 使用官方命令创建 TypeScript 项目。
 2. 保持默认推荐结构，不额外引入重型工具。
 3. 套用公共偏好（tsconfig、.node-version、.editorconfig、.npmrc）。
-
-## 前端默认边界
-
-1. 除非用户明确要求，不默认安装 Storybook、Vitest 等工具。
