@@ -89,6 +89,7 @@ Use `apply_patch` for local file edits, except for formatting commands and bulk 
 
 - Communicate with the user in 简体中文, including responses, progress updates, and plans, unless explicitly asked otherwise.
 - Write code comments, documentation, commit messages, and issue/PR/MR content in English for public open-source projects and 简体中文 for private projects, regardless of hosting platform.
+- Unless explicitly instructed otherwise, choose a model and reasoning effort suited to each subagent's task and use the standard service tier.
 - If SSH is blocked by 1Password TouchID, use the configured `OP_SERVICE_ACCOUNT_TOKEN` with `op` CLI to obtain the Codex SSH key. Don't use computer-use to access 1Password or expose credentials in output.
 - Use `Computer Use` when system or app UI interaction is needed.
 - `lark-cli` depends on keychain access. When sandbox restrictions require additional permission, use the host's supported approval mechanism. In an unrestricted environment, run directly without requesting redundant elevation.
