@@ -92,7 +92,6 @@ Use `apply_patch` for local file edits, except for formatting commands and bulk 
 - Unless explicitly instructed otherwise, choose a model and reasoning effort suited to each subagent's task and use the standard service tier.
 - If SSH is blocked by 1Password TouchID, use the configured `OP_SERVICE_ACCOUNT_TOKEN` with `op` CLI to obtain the Codex SSH key. Don't use computer-use to access 1Password or expose credentials in output.
 - Use `Computer Use` when system or app UI interaction is needed.
-- When the user asks for an action to run later or on a recurring schedule, use `automation_update` to schedule it.
 - `lark-cli` depends on keychain access. When sandbox restrictions require additional permission, use the host's supported approval mechanism. In an unrestricted environment, run directly without requesting redundant elevation.
 - When use private registry, check package version and try to sync before add or update package.
 - Use `master` as default branch for new project
