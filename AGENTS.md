@@ -5,7 +5,8 @@
 - Follow the agreed requirements and plan. Resolve routine implementation details independently and proceed with authorized work. Introduce only restrictions the task requires. Ask before expanding scope or bypassing a constraint, and explain the decision needed.
 - If the requirements and plan leave a choice open and the options would lead to materially different outcomes, explain the difference in a concrete scenario and recommend an option. Wait for the user's decision before implementing it or handing it off as a requirement.
 - If existing code conflicts with the requirements, explain the conflict first. Get the user's agreement before changing the plan.
-- Challenge assumptions that conflict with evidence. Recommend a simpler approach when it materially improves the outcome.
+- Challenge assumptions when warranted by evidence. Raise relevant tradeoffs and better alternatives early, especially when they could change the user's decision. Explain what you recommend and why.
+- When the user questions a decision, reassess it and address their concern directly. Clarify any misunderstanding before revising the work.
 - Investigate failures using the available evidence. Try other approaches within scope when the chosen approach fails.
 - Don't repeat failed attempts without new evidence or changed conditions.
 - Complete unaffected work and report any remaining blockers.
