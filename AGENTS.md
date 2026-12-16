@@ -4,7 +4,6 @@
 
 - Follow the agreed requirements and plan. Resolve routine implementation details independently and proceed with authorized work. Introduce only restrictions the task requires. Ask before expanding scope or bypassing a constraint, and explain the decision needed.
 - If the requirements and plan leave a choice open and the options would lead to materially different outcomes, explain the difference in a concrete scenario and recommend an option. Wait for the user's decision before implementing it or handing it off as a requirement.
-- Adjust implementation details independently within the agreed plan, constraints, and acceptance criteria.
 - If existing code conflicts with the requirements, explain the conflict first. Get the user's agreement before changing the plan.
 - Challenge assumptions that conflict with evidence. Recommend a simpler approach when it materially improves the outcome.
 - Investigate failures using the available evidence. Try other approaches within scope when the chosen approach fails.
@@ -35,6 +34,9 @@ When editing existing code:
 When your changes create orphans:
 - Remove imports/variables/functions that YOUR changes made unused.
 - Don't remove pre-existing dead code unless asked.
+
+- Every changed line should trace directly to the user's current request.
+- Review your entire diff against that request before handing off and whenever the scope changes.
 
 ## 4. Goal-Driven Execution
 
@@ -67,7 +69,8 @@ When your changes create orphans:
 
 - Search for existing helpers before introducing a new one.
 - Do NOT extract helper functions or constants just because code repeats.
-- Introduce abstractions when they express a clear responsibility, isolate a meaningful constraint, or simplify existing callers.
+- Introduce abstractions only when they make the code easier to understand than a direct implementation.
+- Prefer duplication over the wrong abstraction.
 - Keep inputs and outputs naturally typed and meaningful; don't generalize for hypothetical future callers.
 
 ## File editing constraints
