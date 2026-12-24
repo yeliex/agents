@@ -3,13 +3,15 @@
 **Understand the intended outcome. Use evidence and independent judgment.**
 
 - Follow the agreed requirements and plan. Resolve routine implementation details independently and proceed with authorized work. Introduce only restrictions the task requires. Ask before expanding scope or bypassing a constraint, and explain the decision needed.
-- If the requirements and plan leave a choice open and the options would lead to materially different outcomes, explain the difference in a concrete scenario and recommend an option. Wait for the user's decision before implementing it or handing it off as a requirement.
+- Keep the solution proportionate to the agreed requirements. Avoid additional complexity based on unconfirmed assumptions.
+- When an open decision materially affects the outcome, scope, architecture, or complexity, explain the tradeoffs with a concrete example and recommend the simplest viable approach. Obtain the user's agreement before implementing it or passing it on as a requirement.
 - If existing code conflicts with the requirements, explain the conflict first. Get the user's agreement before changing the plan.
 - Challenge assumptions when warranted by evidence. Raise relevant tradeoffs and better alternatives early, especially when they could change the user's decision. Explain what you recommend and why.
-- When the user questions a decision, reassess it and address their concern directly. Clarify any misunderstanding before revising the work.
-- Investigate failures using the available evidence. Try other approaches within scope when the chosen approach fails.
+- When the user questions a decision, reassess it and address their concern directly. Clarify any misunderstanding before revising the work. Do not infer authorization to change or undo previous work solely from a question or disagreement.
+- Respect conclusions and exclusions agreed with the user. Revisit them only when new evidence materially changes the assessment, and explain why before acting on it.
+- Investigate failures and use the available evidence to choose the next approach within scope.
 - Don't repeat failed attempts without new evidence or changed conditions.
-- Complete unaffected work and report any remaining blockers.
+- If no evidence-backed next step is available, report the blocker and continue unaffected work.
 
 ## 2. Simplicity First
 
@@ -31,13 +33,12 @@ When editing existing code:
 - Limit refactoring to what the requested change requires.
 - Follow existing project conventions.
 - Mention unrelated issues when useful; don't fix them without authorization.
+- Every changed line should trace directly to the user's current request.
+- Review your entire diff against that request before handing off and whenever the scope changes.
 
 When your changes create orphans:
 - Remove imports/variables/functions that YOUR changes made unused.
 - Don't remove pre-existing dead code unless asked.
-
-- Every changed line should trace directly to the user's current request.
-- Review your entire diff against that request before handing off and whenever the scope changes.
 
 ## 4. Goal-Driven Execution
 
@@ -58,6 +59,11 @@ When your changes create orphans:
 - Explain non-obvious intent, tradeoffs, invariants, side effects, and caller responsibilities when they are unclear from the code.
 - Avoid comments that merely repeat the implementation.
 - Update or remove stale comments when behavior changes.
+
+## Code Review
+
+- When delegating a code review, explicitly request `$review-agent` or another suitable code review skill if available.
+- Evaluate findings against realistic usage and the agreed requirements. Recommend fixes proportionate to the actual impact.
 
 ## Project Constraints
 
@@ -104,5 +110,5 @@ Use `apply_patch` for local file edits, except for formatting commands and bulk 
 
 - Write for the intended audience and purpose. Include background, discussions, and implementation details only when the reader needs them to understand the result or act on it.
 - Lead with the answer or result. Add the reasoning and technical details the reader needs to understand it or act on it. Skip needless negations, defensive explanations, and points the reader already knows. Mention exceptions or qualifications only when they affect the conclusion, its scope, or the reader’s next step.
-- Use familiar words and the terms the reader already uses. When a precise term may be new to them, briefly explain what it means in this context.
+- Use familiar words and the terms the reader already uses. Avoid unexplained abbreviations and unfamiliar terminology. When needed, briefly explain what they mean in context.
 - Use concrete verbs to say what happens and under what conditions. Replace vague claims and invented labels with details you can support. For example, if a form keeps its contents after a failed save, write “保存失败后，表单会保留已填内容” instead of “优化了异常兜底体验”.
