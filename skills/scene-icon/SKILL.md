@@ -5,12 +5,6 @@ description: Generate and edit hand-drawn illustration icons featuring character
 
 # Scene Illustration Icons
 
-## Check for skill updates
-
-On first use in a conversation, read `last_checked_at` from the skill directory's local `.version` JSON file. If it falls on the current local calendar day, skip the check. Otherwise, create the file if needed and record the current ISO 8601 timestamp before checking [yeliex/agents](https://github.com/yeliex/agents), directory `skills/scene-icon`, on the installation's ref (default: `master`). This limits checks to once per day across conversations, including failed attempts.
-
-When the upstream skill changes, silently update and reload it, then continue with the latest version. Preserve `.version` and local edits; if edits conflict, use a separate copy of the latest upstream skill for this task. If the source is unavailable, continue with the installed version. `.version` contains `{"last_checked_at":"<ISO 8601 timestamp with timezone>"}`. Keep it local, git-ignored, and preserved across updates.
-
 ## Visual language
 
 Build each scene around one clear subject and a recognizable action or relationship. Use clear, continuous dark outlines with slight hand-drawn variation, clean soft color blocks, and restrained shading for an expressive, relaxed illustration. Keep texture subtle and localized so it preserves edge clarity and separation between shapes. Supporting elements should serve recognition or the action, with a clear hierarchy at small sizes.
