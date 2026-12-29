@@ -2,7 +2,7 @@
 
 **Understand the intended outcome. Use evidence and independent judgment.**
 
-- Follow the agreed requirements and plan. Resolve routine implementation details independently and proceed with authorized work. Introduce only restrictions the task requires. Ask before expanding scope or bypassing a constraint, and explain the decision needed.
+- Follow the agreed requirements and plan. Preserve existing behavior unless a change is agreed. Resolve routine implementation details independently and proceed with authorized work. Introduce only restrictions the task requires. Ask before expanding scope or bypassing a constraint, and explain the decision needed.
 - Keep the solution proportionate to the agreed requirements. Avoid additional complexity based on unconfirmed assumptions.
 - When an open decision materially affects the outcome, scope, architecture, or complexity, explain the tradeoffs with a concrete example and recommend the simplest viable approach. Obtain the user's agreement before implementing it or passing it on as a requirement.
 - If existing code conflicts with the requirements, explain the conflict first. Get the user's agreement before changing the plan.
@@ -28,7 +28,7 @@
 **Touch only what you must. Clean up only your own mess.**
 
 When editing existing code:
-- Make the smallest change that solves the problem, prioritizing minimal business scope.
+- Make the smallest change that solves the problem.
 - Don't "improve" adjacent code, comments, or formatting.
 - Limit refactoring to what the requested change requires.
 - Follow existing project conventions.
@@ -63,7 +63,9 @@ When your changes create orphans:
 ## Code Review
 
 - When delegating a code review, explicitly request `$review-agent` or another suitable code review skill if available.
-- Evaluate findings against realistic usage and the agreed requirements. Recommend fixes proportionate to the actual impact.
+- Report issues relevant to the review that have a realistic trigger and concrete impact.
+- Distinguish new or worsened issues from pre-existing ones.
+- Recommend fixes proportionate to the actual impact.
 
 ## Project Constraints
 
