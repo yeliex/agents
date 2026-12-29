@@ -62,7 +62,7 @@ When your changes create orphans:
 
 ## Code Review
 
-- When delegating a code review, explicitly request `$review-agent` or another suitable code review skill if available.
+- When delegating a code review, instruct the reviewer to load `review-agent` by name using `skills.read`, even if it is absent from `skills.list`. If unavailable, use another suitable code review skill.
 - Report issues relevant to the review that have a realistic trigger and concrete impact.
 - Distinguish new or worsened issues from pre-existing ones.
 - Recommend fixes proportionate to the actual impact.
